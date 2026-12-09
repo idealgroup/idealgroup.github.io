@@ -3,28 +3,353 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>MORPS | Ideal Group</title>
-	<style>
-		body {
+	<link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/dreampulse/computer-modern-web-font/master/fonts.css">
+	<title>MORPS | {&thinsp;ideal&thinsp;}</title>
+	<meta name="description" content="MORPS: efficient client-side recursive proving from sha3." />
+	<meta property="og:image" content="https://ideal.group/assets/logo.png" />
+
+	<style type="text/css">
+
+		:root{
+			--font-sans: "Computer Modern Sans", sans;
+			--font-serif: "Computer Modern Serif", serif;
+			--grey: rgba(255, 255, 255, 0.6);
+			--light-grey: rgba(255, 255, 255, 0.3);
+			--light-light-grey: rgba(255, 255, 255, 0.15);
+			--orange: #ef8e1a;
+			--font-size-1: 56px;
+			--font-size-2: 28px;
+			--font-size-3: 24px;
+			--font-size-4: 20px;
+			--font-size-5: 18px;
+			--font-size-logo: 32px;
+		}
+
+		html, body{
 			background: black;
 			color: white;
-			font-size: 20px;
-			line-height: 1.4;
-			max-width: 720px;
-			margin: 72px auto;
-			padding: 0 24px;
+			font-family: var(--font-serif);
+			padding: 0;
+			margin: 0;
 		}
 
 		a {
-			color: #ef8e1a;
+			color: var(--orange);
+			text-decoration: none;
+		}
+
+		a:hover, a:focus{
+			text-decoration: underline;
+		}
+
+		header {
+			height: 72px;
+			display: flex;
+			align-items: center;
+			padding: 16px 24px;
+		}
+
+		header .logo{
+			display: inline-block;
+			font-size: var(--font-size-logo);
+			color: white;
+		}
+
+		header .logo:hover, header .logo:focus{
+			text-decoration: none;
+		}
+
+		header .logo span{
+			font-style: italic;
+			padding-left: 2px;
+			padding-right: 6px;
+			margin-top: 8px;
+		}
+
+		article {
+			max-width: 768px;
+			margin: 0 auto;
+			padding: 0 24px;
+			box-sizing: border-box;
+			font-size: var(--font-size-4);
+			line-height: 1.5em;
+		}
+
+		.hero {
+			text-align: center;
+			margin-top: 56px;
+			margin-bottom: 56px;
+		}
+
+		.hero h1 {
+			font-size: var(--font-size-1);
+			line-height: 1.2em;
+			margin-bottom: 12px;
+		}
+
+		.hero p {
+			color: var(--grey);
+			font-size: var(--font-size-2);
+			line-height: 1.4em;
+			margin-top: 0;
+		}
+
+		article h2{
+			font-size: var(--font-size-3);
+			display: flex;
+			width: 100%;
+			align-items: center;
+			color: var(--grey);
+			margin-top: 72px;
+		}
+
+		article h2 span {
+			border-bottom: 1px solid var(--light-grey);
+			display: inline-block;
+			flex-grow: 1;
+			margin-left: 16px;
+		}
+
+		sub, sup {
+			line-height: 0;
+		}
+
+		article li {
+			margin-bottom: 12px;
+		}
+
+		.table-wrap {
+			overflow-x: auto;
+			margin: 24px 0;
+		}
+
+		table {
+			width: 100%;
+		}
+
+		table, th, td{
+			border: 1px solid var(--light-grey);
+			border-collapse: collapse;
+			font-size: var(--font-size-5);
+		}
+
+		th, td {
+			padding: 10px 12px;
+		}
+
+		th {
+			font-weight: 800;
+			color: var(--grey);
+		}
+
+		tbody tr:hover{
+			background-color: var(--light-light-grey);
+		}
+
+		footer {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			margin-top: 80px;
+			padding: 56px;
+			font-size: 16px;
+		}
+
+		footer q {
+			font-style: italic;
+			font-size: var(--font-size-4);
+			margin-bottom: 40px;
+		}
+
+		@media screen and (max-width: 720px) {
+			:root{
+				--font-size-1: 32px;
+				--font-size-2: 22px;
+				--font-size-3: 20px;
+				--font-size-4: 18px;
+				--font-size-5: 15px;
+				--font-size-logo: 28px;
+			}
+
+			header {
+				padding: 12px 16px;
+			}
+
+			th, td {
+				padding: 8px;
+			}
 		}
 	</style>
 </head>
 <body>
+	<header>
+		<a class="logo" href="./">{<span>ideal</span>}</a>
+	</header>
 	<main>
-		<h1>MORPS</h1>
-		<p>Blog post coming soon.</p>
-		<p><a href="./">Back to Ideal Group</a></p>
+		<article>
+			<div class="hero">
+				<h1><span class="orange" style="color: var(--orange)">MORPS</span></h1>
+				<p>Efficient client-side recursive proving from SHA3</p>
+			</div>
+			<p>MORPS (Minimal Overhead Recursive Proof System) is a zero-knowledge proof system for statements built out of SHA3 hashes, designed so that a proof can verify other MORPS proofs. It is aimed at one setting in particular: a wallet or other client that must produce recursive proofs on the user’s own device, with a phone’s memory and a phone’s cores.</p>
+			<p>Three properties set it apart:</p>
+			<ul>
+			<li><strong>It is efficient to run client side.</strong> The prover’s peak memory is tens of megabytes, not gigabytes, and it runs natively and in WebAssembly on phones.</li>
+			<li><strong>Its only cryptographic assumption is SHA3.</strong> There is no trusted setup, no elliptic curve, no algebraic hash and no proximity-gap conjecture. Security is proved in the random oracle model.</li>
+			<li><strong>It is zero knowledge</strong>, and stays so under recursion.</li>
+			</ul>
+			<p>MORPS is experimental and changing quickly. There may be bugs in both the protocol and the code. It is not production ready. This post describes where it stands, why it is built the way it is, and what we plan to try next.</p>
+			<p>The code is on GitHub at <a href="https://github.com/idealgroup/MORPS">idealgroup/MORPS</a>.</p>
+			<h2>Why we built MORPS<span></span></h2>
+			<p>Most fast hash-based provers are built for servers. They commit to a large execution trace, and their memory grows with it: every intermediate value of every hash sits in RAM, usually several times over once it is encoded. That is acceptable on a large machine, but fatal on a phone, where an app that asks for a gigabyte is killed.</p>
+			<p>A recursive proof makes this worse, because the statement being proved is a verifier, and a hash-based verifier is mostly hashing: Merkle paths and the Fiat-Shamir transcript. So the design question for MORPS was narrow. How little can a prover commit to, and hold in memory, while proving a few thousand SHA3 calls?</p>
+			<p>We need an efficient, client-side proof system for Shielded CSV, our new private payments protocol. We also wanted this proof system to rely on the most conservative possible set of cryptographic assumptions. Because of these and other requirements, such as zero knowledge, we decided to build a new proof system.</p>
+			<h2>Benchmarks<span></span></h2>
+			<p>On a Pixel 9a, on one core, a recursive proof takes 0.2 to 0.3 seconds, about 20 MiB of memory, and is about 100 kB.</p>
+			<p>We measure three kinds of recursive proof, each with no application logic, so the figures are the cost of the recursion itself. Each verifies real child proofs.</p>
+			<p><strong>What a proof costs, wherever it runs</strong></p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>proof</th>
+			<th style="text-align: right;">proof size</th>
+			<th style="text-align: right;">peak memory</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>S<sub>2</sub>: zero knowledge, verifies two</td>
+			<td style="text-align: right;">107.4 kB</td>
+			<td style="text-align: right;">20.5 MiB</td>
+			</tr>
+			<tr>
+			<td>A: not zero knowledge, verifies two</td>
+			<td style="text-align: right;">106.1 kB</td>
+			<td style="text-align: right;">22.0 MiB</td>
+			</tr>
+			<tr>
+			<td>P: zero knowledge, verifies one</td>
+			<td style="text-align: right;">94.7 kB</td>
+			<td style="text-align: right;">14.1 MiB</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<p>Proof size and memory do not depend on the device or on the number of threads, and memory in WebAssembly is within 1 MiB of native.</p>
+			<p><strong>Proving time</strong></p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>device and build</th>
+			<th style="text-align: right;">threads</th>
+			<th style="text-align: right;">S<sub>2</sub></th>
+			<th style="text-align: right;">A</th>
+			<th style="text-align: right;">P</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>Apple M4, native</td>
+			<td style="text-align: right;">1</td>
+			<td style="text-align: right;">160 ms</td>
+			<td style="text-align: right;">181 ms</td>
+			<td style="text-align: right;">97 ms</td>
+			</tr>
+			<tr>
+			<td></td>
+			<td style="text-align: right;">2</td>
+			<td style="text-align: right;">103 ms</td>
+			<td style="text-align: right;">122 ms</td>
+			<td style="text-align: right;">67 ms</td>
+			</tr>
+			<tr>
+			<td></td>
+			<td style="text-align: right;">4</td>
+			<td style="text-align: right;">75 ms</td>
+			<td style="text-align: right;">101 ms</td>
+			<td style="text-align: right;">60 ms</td>
+			</tr>
+			<tr>
+			<td>Pixel 9a, native</td>
+			<td style="text-align: right;">1</td>
+			<td style="text-align: right;">306 ms</td>
+			<td style="text-align: right;">335 ms</td>
+			<td style="text-align: right;">181 ms</td>
+			</tr>
+			<tr>
+			<td>Apple M4, WebAssembly</td>
+			<td style="text-align: right;">1</td>
+			<td style="text-align: right;">629 ms</td>
+			<td style="text-align: right;">741 ms</td>
+			<td style="text-align: right;">422 ms</td>
+			</tr>
+			<tr>
+			<td></td>
+			<td style="text-align: right;">2</td>
+			<td style="text-align: right;">398 ms</td>
+			<td style="text-align: right;">491 ms</td>
+			<td style="text-align: right;">294 ms</td>
+			</tr>
+			<tr>
+			<td></td>
+			<td style="text-align: right;">4</td>
+			<td style="text-align: right;">298 ms</td>
+			<td style="text-align: right;">391 ms</td>
+			<td style="text-align: right;">243 ms</td>
+			</tr>
+			<tr>
+			<td>Pixel 9a, WebAssembly</td>
+			<td style="text-align: right;">1</td>
+			<td style="text-align: right;">3.19 s</td>
+			<td style="text-align: right;">3.55 s</td>
+			<td style="text-align: right;">2.42 s</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<p>On the M4, four threads roughly halve the proving time. The Pixel 9a rows are for one thread only, because more threads were slower there, not faster: natively, S<sub>2</sub> took 319 ms at two threads and 1.60 s at four. Its cores are of mixed speeds and the threads were not pinned, so threading on phones is open work. WebAssembly has no carry-less multiply or SHA3 instructions, which makes the prover four to five times slower than native on the M4 and ten to thirteen times slower on the Pixel. An application on a phone should use the native prover where it can.</p>
+			<p><strong>Verification</strong> takes 1.4 to 3 ms on the M4 and 2.5 to 6 ms on the Pixel 9a natively, and 10 to 27 ms and 38 to 97 ms in WebAssembly.</p>
+			<p>All benchmarks use parameters targeting 120 bits of security. Times are the median of three runs; WebAssembly ran in Chrome. Memory is the peak heap of a proof above the prover’s loaded setup.</p>
+			<h2>Security<span></span></h2>
+			<p>Recent (rumored) breakthroughs in AI-assisted cryptanalysis have called into question the security of many of the structured cryptographic assumptions we know and love. Thankfully, SNARKs can be built without these assumptions, from hash functions alone. Historically, hash-based SNARKs did rely on stronger assumptions, such as non-standard arithmetic hashes and conjectures about error-correcting codes. Thanks to recent work on proving hashes and on proving properties of codes, this is no longer necessary, as MORPS demonstrates. We can have practical proof systems whose security rests only on well-studied, standard hash functions.</p>
+			<p><strong>Only SHA3-256.</strong> Every hash in MORPS is SHA3: the Merkle trees, the Fiat-Shamir transcript and the proof-of-work grinding all run on the one Keccak permutation. The security argument models SHA3 as a random oracle and assumes nothing else. We chose SHA3 both because we believe it is the most conservative choice among standard hash functions (SHA-256, BLAKE, etc.) and because it arithmetizes well in a low-memory setting using GKR.</p>
+			<p><strong>Provable parameters.</strong> Hash-based proof systems are often run at parameters that are secure only if a conjecture about proximity gaps of codes holds. MORPS does not do this. Its parameters are chosen inside the Johnson bound, where the soundness of the proximity test is a theorem. The benchmarks above target 120 bits of security. Recent work lets us approach 128 bits in practice using a 128-bit field: <em>Reed–Solomon Codes Beyond Johnson</em> (Dao, Kominers and Thaler, ePrint 2026/2056) and <em>BEEP: IOPPs from List Decoding with Better Elimination of Pretenders</em> (Bloemen and Garreta, ePrint 2026/2930). With a larger field, higher security levels are also feasible.</p>
+			<p><strong>Zero knowledge.</strong> A proof reveals nothing about its witness, and a recursive proof reveals nothing about the proofs it verified. The commitment is hiding, and every value the prover sends is masked by a one-time pad that is committed before the first challenge is drawn.</p>
+			<p><strong>Formal verification.</strong> A Lean formalization of the protocol and its soundness is in progress. It is not complete, and until it is, the security claims above rest on paper arguments.</p>
+			<h2>How it works<span></span></h2>
+			<p>MORPS has three parts: a GKR protocol for the Keccak permutation, a Ligero commitment to a small witness, and a recursion layer that turns the verifier into a statement of the same kind.</p>
+			<p><strong>GKR for SHA3.</strong> The usual way to prove a hash is to commit to every intermediate state of its computation and check each step with a constraint. MORPS commits only to the <em>inputs</em> of each Keccak permutation. The 24 rounds are then proved by a chain of sumchecks, GKR style: a claim about a permutation’s output is reduced, round by round, to a claim about its input, and no intermediate state is ever committed. Only the χ step of Keccak is nonlinear, so each round costs one sumcheck of low degree over bits.</p>
+			<p><strong>Ligero for the commitment.</strong> Because the committed witness is small, the constants of the PCS matter more than the asymptotics. Even though Ligero openings grow with the square root of the witness, the constants mean that it is actually smaller than Ligerito/WHIR for our proofs. It is also simple: one encoding, one Merkle tree, one round of queries.</p>
+			<p><strong>A low rate, because the witness is small.</strong> The fundamental tradeoff in hash-based proof systems is between proof size and prover time, regulated by the rate of the code. As the rate gets smaller, proof size declines but prover time grows. Since our witness is small, thanks to GKR for SHA3, we can afford very low rates like 1/64 without slowing down the prover very much. This shrinks the proof and, just as important for recursion, it cuts the number of Merkle paths the next proof has to verify.</p>
+			<p><strong>Why this balance works.</strong> GKR has a real cost: by adding sumchecks we add rounds to the transcript, and every round is more Fiat-Shamir hashing for the parent proof to verify. But by removing intermediate states we reduce the witness size, which shrinks the PCS. This is especially true for SHA3, where the input may be 512 bits, whereas the intermediate states are 38,400 bits, 75 times larger. This in turn reduces the number of hashes, driving the fixed point even lower. Since our applications target a setting where the recursive verifier dominates prover cost, this is especially important.</p>
+			<p><strong>Recursion.</strong> Recursive proof systems need to be able to make proofs about their own verifier. Elliptic-curve proof systems often rely on cycles of curves for this reason: it is cheap to prove one curve’s arithmetic in the other curve of the cycle. Recursive hash-based proof systems are simpler: they only need to be able to prove hashes. Like LeanVM, MORPS is designed to prove one hash function, SHA3, along with a small amount of arithmetic for the verifier. This allows us to close the recursion easily.</p>
+			<h2>Interesting quirks of MORPS<span></span></h2>
+			<p>While MORPS was built to be the proof system for Shielded CSV, it has also allowed us to experiment with some interesting prover optimizations. These may be of independent interest.</p>
+			<p><strong>The Keccak rounds run backwards.</strong> GKR works from the output layer down to the input, so ordinarily the prover needs to run the computation in reverse. For many computations, this means storing the entire trace (or checkpoints). However, SHA3 is built out of a permutation with an efficient inverse. So in MORPS we can start from the final state and apply the <em>inverse</em> round function as the protocol descends. This way, each layer’s table is produced when its sumcheck needs it and discarded after. The prover holds about one state per permutation, not 24.</p>
+			<p><strong>One commitment per proof.</strong> Everything the prover commits to (the hash inputs, the children’s verifier values, the zero-knowledge pads) sits in a single Ligero commitment that is opened once. There is no second oracle, no lookup commitment and no commitment per recursion component. This helps keep proof size small.</p>
+			<p><strong>Matrix evaluations are accumulated, not proved.</strong> A verifier of this kind needs evaluations of the multilinear extensions of several fixed, sparse matrices encoding the constraint system. The standard tools are a sparse polynomial commitment or a lookup argument, and both are expensive to prove and verify recursively. Instead, MORPS <em>accumulates</em> these evaluation claims and never pays the cost of arithmetizing them. Each proof passes the claim “this matrix evaluates to this value at this point” up to its parent, which folds it with its own claim on the same matrix into a single claim. Nobody evaluates a matrix until the end of the chain, where the final verifier does it once per matrix.</p>
+			<p><strong>Structure moved from the circuit into the IOP.</strong> A recursive verifier has to evaluate multilinear polynomials, and doing that inside a constraint system is costly. So we do not arithmetize the evaluation. A sumcheck first reduces it to an evaluation at a fresh random point plus an evaluation of the equality polynomial, which is cheap, and only that is constrained. This is one instance of a pattern we applied repeatedly: when a check has structure, run a small interactive protocol that exploits it, and constrain what is left. Each such move adds a few transcript rounds and shrinks the witness. We are still experimenting to see when and how this can be done optimally.</p>
+			<p><strong>The verifier as data.</strong> We do not write the recursive verifier circuit by hand. The ordinary Rust verifier is generic over the type of value it computes with; run over a recording type, it emits a “verifier program”: the schedule of reads and challenges and the expression graph of every check. The constraint matrices for recursion are compiled from this object, a small interpreter executes it to verify a proof, and its hash is the verification key. Because the object to reason about is a short declarative program and not a codebase, we expect this to make formal verification considerably easier.</p>
+			<p><strong>Zero Knowledge.</strong> The protocol code is written as a transparent, non-hiding IOP. Zero knowledge is added generically underneath it: each sent value is replaced by a padded value, and the verifier program is compiled into a linear system over the pads that is checked against the same commitment. No protocol has a hand-written hiding variant. This is an adaptation of VEIL (Dalal, Hemo, Rabinovich and Rothblum, ePrint 2026/683) to a single commitment: the pads and the witness share one commitment and one opening.</p>
+			<h2>Status and future work<span></span></h2>
+			<p>MORPS is a work in progress. The protocol, the formats and the numbers above will change, and it has not been audited. We are fairly sure the current design is not the best point in its own design space. Some directions we are working on or would like to see explored:</p>
+			<ul>
+			<li><strong>Formal verification.</strong> Completing the Lean formalization, with the verifier program as its subject.</li>
+			<li><strong>Fiat-Shamir analysis.</strong> A full analysis of the Fiat-Shamir transform as MORPS applies it: round-by-round soundness of the whole protocol, grinding included, and the recent attacks on Fiat-Shamir for GKR-style protocols, which matter for a system that proves the hash its own transcript uses.</li>
+			<li><strong>Proof size by better organization.</strong> Many sumchecks in a level could be batched or reordered to send fewer elements. We have taken the easy cases only.</li>
+			<li><strong>Packing widths.</strong> Packing fewer than 128 bits per committed element should cut a few kB from the proof and reduce the size of the ring-switching circuit.</li>
+			<li><strong>The Flock AG skip</strong> (<em>Speeding up Sumcheck using Algebraic Geometry</em>, ePrint 2026/2494). This increases the proof size per sumcheck, but makes binary-field sumchecks much faster. Since we have a large number of sumchecks, applying it naively to the Keccak GKR seems to cost a large increase in proof size. We plan to investigate how best to use these techniques in MORPS.</li>
+			<li><strong>Ligerito for larger witnesses.</strong> Ligero’s square-root proof stops being attractive as the witness grows. Ligerito keeps its simplicity and scales better, and the commitment interface was designed with it in mind. At our current witness size, Ligero is optimal.</li>
+			<li><strong>WARP for the proximity test.</strong> Accumulating the proximity test across the recursion, as we already do for matrix evaluations, would reduce the number of hashes we need to verify, but may not be suitable for all use cases. It likely pays off more for larger witnesses.</li>
+			<li><strong>Other Keccak modes.</strong> The statement is dominated by Keccak permutations, so the hashing mode matters. Overwriting the rate instead of XORing into it, an extendable-output mode such as SHAKE for the transcript, or a reduced-round variant such as KangarooTwelve (12 rounds) would each cut the prover’s work and the proof. In the interest of security, we have implemented only the SHA3 variant.</li>
+			<li><strong>A stable public API</strong> for applications that want to define their own statements on top of the hash layer.</li>
+			</ul>
+			<p>If any of this is close to what you are building, or you see an improvement we have missed, we would like to hear from you.</p>
+			<p><a href="./">← Back to {&thinsp;ideal&thinsp;}</a></p>
+		</article>
 	</main>
+	<footer>
+		<q>An ideal isn’t a destination—it’s a direction.</q>
+		<div>By the creators of&nbsp; <b><a href="https://bitvm.org" target="_blank">BitVM</a></b></div>
+	</footer>
 </body>
 </html>

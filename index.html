@@ -171,6 +171,10 @@
 			margin-bottom: 4px;
 		}
 
+		section.projects h4.next-project{
+			margin-top: 56px;
+		}
+
 		section.projects p{
 			margin-top: 8px;
 			margin-bottom: 32px;
@@ -449,7 +453,32 @@
 			  </tbody>
 			</table>
 
-			<h4><a href="morps_blogpost.html">MORPS</a></h4>
+			<h4 class="next-project"><a href="morps_blogpost.html">MORPS</a>: Efficient client-side recursive proving from SHA3</h4>
+			<p>
+				MORPS is a zero-knowledge recursive proof system built for phones. Its only cryptographic assumption is SHA3, with no trusted setup, elliptic curves, algebraic hashes or proximity-gap conjectures.
+
+				It is the proof system behind Shielded CSV. <a href="morps_blogpost.html">Read the blog post</a>.
+			</p>
+			<table>
+			  <tbody>
+			    <tr>
+			      <th>Hash:</th>
+			      <td>SHA3-256 only</td>
+			    </tr>
+			    <tr>
+			      <th>Proof size:</th>
+			      <td>~100 kB</td>
+			    </tr>
+			    <tr>
+			      <th>Prover memory:</th>
+			      <td>~20 MiB</td>
+			    </tr>
+			    <tr>
+			      <th>Proving time:</th>
+			      <td>0.3 s on a Pixel 9a, one core</td>
+			    </tr>
+			  </tbody>
+			</table>
 		</section>
 
 
