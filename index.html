@@ -426,11 +426,38 @@
 
 		<section class="projects slide-up delay-1500">
 			<h3>Current Projects <span></span></h3>
-			<h4><a href="morps.html">MORPS</a>: Efficient client-side recursive proving from SHA3</h4>
+			<h4><a href="shielded-csv.html">Shielded CSV</a>: Private payments on Bitcoin, now live on mainnet</h4>
+			<p>
+				Shielded CSV is a private payments protocol built on client-side validation. Coins and their proofs stay off-chain; each wallet finalisation puts about 120 bytes on Bitcoin, and observers cannot tell who paid whom or how much.
+
+				The demo is live on Bitcoin mainnet with test coins, December 18–24, 2026. <a href="shielded-csv.html">Read the launch post</a>.
+			</p>
+			<table>
+			  <tbody>
+			    <tr>
+			      <th>On-chain cost:</th>
+			      <td>~112–121 bytes per sigil</td>
+			    </tr>
+			    <tr>
+			      <th>Throughput:</th>
+			      <td>~55–60 wallet finalisations/s at full block space</td>
+			    </tr>
+			    <tr>
+			      <th>Proof:</th>
+			      <td>MORPS, ~96 kB</td>
+			    </tr>
+			    <tr>
+			      <th>Proving time:</th>
+			      <td>1.2 s per wallet turn on a Pixel 9a, one core</td>
+			    </tr>
+			  </tbody>
+			</table>
+
+			<h4 class="next-project"><a href="morps.html">MORPS</a>: Efficient client-side recursive proving from SHA3</h4>
 			<p>
 				MORPS is a zero-knowledge recursive proof system built for phones. Its only cryptographic assumption is SHA3, with no trusted setup, elliptic curves, algebraic hashes or proximity-gap conjectures.
 
-				It is the proof system behind Shielded CSV. <a href="morps.html">Read the blog post</a>.
+				It is the proof system behind <a href="shielded-csv.html">Shielded CSV</a>. <a href="morps.html">Read the blog post</a>.
 			</p>
 			<table>
 			  <tbody>
