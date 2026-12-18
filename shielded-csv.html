@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/dreampulse/computer-modern-web-font/master/fonts.css">
+	<title>Shielded CSV: Reckless Mainnet Launch | {&thinsp;ideal&thinsp;}</title>
+	<meta name="description" content="Shielded CSV launches a demo on Bitcoin mainnet: private payments with client-side validation and MORPS proofs." />
+	<meta property="og:image" content="https://ideal.group/assets/logo.png" />
+
+	<style type="text/css">
+
+		:root{
+			--font-sans: "Computer Modern Sans", sans;
+			--font-serif: "Computer Modern Serif", serif;
+			--grey: rgba(255, 255, 255, 0.6);
+			--light-grey: rgba(255, 255, 255, 0.3);
+			--light-light-grey: rgba(255, 255, 255, 0.15);
+			--orange: #ef8e1a;
+			--font-size-1: 56px;
+			--font-size-2: 28px;
+			--font-size-3: 24px;
+			--font-size-4: 20px;
+			--font-size-5: 18px;
+			--font-size-logo: 32px;
+		}
+
+		html, body{
+			background: black;
+			color: white;
+			font-family: var(--font-serif);
+			padding: 0;
+			margin: 0;
+		}
+
+		a {
+			color: var(--orange);
+			text-decoration: none;
+		}
+
+		a:hover, a:focus{
+			text-decoration: underline;
+		}
+
+		header {
+			height: 72px;
+			display: flex;
+			align-items: center;
+			padding: 16px 24px;
+		}
+
+		header .logo{
+			display: inline-block;
+			font-size: var(--font-size-logo);
+			color: white;
+		}
+
+		header .logo:hover, header .logo:focus{
+			text-decoration: none;
+		}
+
+		header .logo span{
+			font-style: italic;
+			padding-left: 2px;
+			padding-right: 6px;
+			margin-top: 8px;
+		}
+
+		article {
+			max-width: 768px;
+			margin: 0 auto;
+			padding: 0 24px;
+			box-sizing: border-box;
+			font-size: var(--font-size-4);
+			line-height: 1.5em;
+		}
+
+		.hero {
+			text-align: center;
+			margin-top: 56px;
+			margin-bottom: 56px;
+		}
+
+		.hero h1 {
+			font-size: var(--font-size-1);
+			line-height: 1.2em;
+			margin-bottom: 12px;
+		}
+
+		.hero p {
+			color: var(--grey);
+			font-size: var(--font-size-2);
+			line-height: 1.4em;
+			margin-top: 0;
+		}
+
+		article h2{
+			font-size: var(--font-size-3);
+			display: flex;
+			width: 100%;
+			align-items: center;
+			color: var(--grey);
+			margin-top: 72px;
+		}
+
+		article h2 span {
+			border-bottom: 1px solid var(--light-grey);
+			display: inline-block;
+			flex-grow: 1;
+			margin-left: 16px;
+		}
+
+		sub, sup {
+			line-height: 0;
+		}
+
+		article li {
+			margin-bottom: 12px;
+		}
+
+		.table-wrap {
+			overflow-x: auto;
+			margin: 24px 0;
+		}
+
+		table {
+			width: 100%;
+		}
+
+		table, th, td{
+			border: 1px solid var(--light-grey);
+			border-collapse: collapse;
+			font-size: var(--font-size-5);
+		}
+
+		th, td {
+			padding: 10px 12px;
+		}
+
+		th {
+			font-weight: 800;
+			color: var(--grey);
+		}
+
+		tbody tr:hover{
+			background-color: var(--light-light-grey);
+		}
+
+		footer {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			margin-top: 80px;
+			padding: 56px;
+			font-size: 16px;
+		}
+
+		footer q {
+			font-style: italic;
+			font-size: var(--font-size-4);
+			margin-bottom: 40px;
+		}
+
+		@media screen and (max-width: 720px) {
+			:root{
+				--font-size-1: 32px;
+				--font-size-2: 22px;
+				--font-size-3: 20px;
+				--font-size-4: 18px;
+				--font-size-5: 15px;
+				--font-size-logo: 28px;
+			}
+
+			header {
+				padding: 12px 16px;
+			}
+
+			th, td {
+				padding: 8px;
+			}
+		}
+
+		blockquote {
+			margin: 24px 0;
+			padding: 4px 20px;
+			border-left: 2px solid var(--orange);
+			background: var(--light-light-grey);
+		}
+
+		code {
+			font-family: monospace;
+			font-size: 0.9em;
+		}
+
+		sup.fn a {
+			padding: 0 2px;
+		}
+
+		ol.footnotes li {
+			font-size: 0.9em;
+			color: var(--grey);
+			margin-bottom: 12px;
+		}
+
+		ol.footnotes a.back {
+			font-size: 0.85em;
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<a class="logo" href="./">{<span>ideal</span>}</a>
+	</header>
+	<main>
+		<article>
+			<div class="hero">
+				<h1><span class="orange" style="color: var(--orange)">Shielded CSV</span></h1>
+				<p>Reckless Mainnet Launch</p>
+			</div>
+			<p>A hundred people tip your open-source project, and you split the proceeds among a thousand contributors. With Shielded CSV, your share of a batch on Bitcoin takes about 120 bytes before shared overhead. Someone reading that commitment alone can’t tell who paid whom, how much they paid, or even whether any payments took place.</p>
+			<p>Off-chain, each contributor gets a coin addressed to their wallet. Their wallet checks a zero-knowledge proof that your finalised account state includes the coin. You don’t have to share your balance or payment history. <a href="https://spec.shieldedcsv.com/#accounts-and-coins" target="_blank">How a wallet checks a coin</a></p>
+			<p>For Shielded CSV’s debut on Bitcoin mainnet, you can try this with demo coins. <strong>Use test funds only. The software is experimental and unaudited. No BTC backs the demo coins.</strong></p>
+			<p><a href="https://wallet.shieldedcsv.com/" target="_blank">Open the wallet</a> · <a href="https://spec.shieldedcsv.com/" target="_blank">Read the specification</a> · <a href="https://github.com/idealgroup/shielded_csv" target="_blank">Source code</a></p>
+			<h2 id="try-the-launch-campaign">Try the launch campaign<span></span></h2>
+			<p>Create a wallet at <strong><a href="https://wallet.shieldedcsv.com" target="_blank">wallet.shieldedcsv.com</a></strong>. It automatically requests two welcome coins. You can send them to a contributor by X handle, even if they haven’t set up a wallet yet. <a href="#tip-someone-on-x">How to tip someone on X</a></p>
+			<p>For more coins, choose <strong>Get coins</strong> and sign in with GitHub or X. Each eligible account created before February 1, 2026 (UTC) can claim <strong>800 demo coins</strong> the first time and <strong>230</strong> on each remaining campaign day. Places are limited. <a href="https://github.com/idealgroup/shielded_csv/blob/main/docs/wallet.md#faucet" target="_blank">How the faucet works</a></p>
+			<p>The campaign runs <strong>December 18–24, 2026</strong>. The first claim window starts when the campaign opens and lasts until midnight Pacific. Claims reset at midnight Pacific each day and end at <strong>00:00 PT on December 25</strong> (08:00 UTC).</p>
+			<p><strong>Bitcoin and Lightning withdrawals are disabled at launch.</strong> December 25 at 00:00 PT is the earliest either could open. Each needs separate approval, funding and activation. A demo balance doesn’t guarantee a payout. <a href="#withdrawals">How withdrawals would work</a></p>
+			<h2 id="how-does-a-recipient-know-theyve-been-paid">How does a recipient know they’ve been paid?<span></span></h2>
+			<p>Your wallet creates a coin for each recipient and signs a single sigil for all payouts. A publisher forwards the sigil to the L2 sequencer. Once the sequencer signs a block containing it, each recipient can verify the proof that their coin is in your finalised account state and credit their balance. <a href="https://spec.shieldedcsv.com/#payment-flow" target="_blank">Payment flow</a> · <a href="https://spec.shieldedcsv.com/#confirmations" target="_blank">Confirmation rules</a></p>
+			<p>Until the sequencer publishes the signed block in Bitcoin’s Taproot witness data, recipients trust it to keep the block available and avoid signing a conflicting history. The coins and their proofs stay off-chain. <a href="https://spec.shieldedcsv.com/#validator" target="_blank">Sequencer trust</a> · <a href="https://github.com/idealgroup/shielded_csv/blob/main/docs/consensus.md#sequencing-modes" target="_blank">Payment publication</a></p>
+			<h2 id="how-many-payments-per-second-can-shielded-csv-support">How many payments per second can Shielded CSV support?<span></span></h2>
+			<p>With <em>client-side validation</em> (CSV), coin proofs stay off-chain. Signature half-aggregation brings each sigil to <strong>about 112–121 bytes</strong> in an on-chain batch before fixed overhead. If the demo’s L2 sequencer used all of Bitcoin’s block space, that would be <strong>about 55–60 wallet finalisations per second</strong>.<sup class="fn"><a href="#fn-sigil-size" id="fnref-sigil-size">1</a></sup></p>
+			<p>A wallet can finalise many outgoing payments with one sigil. It can also receive many payments between its own sigils. To credit each coin, the recipient verifies a proof against the sender’s finalisation. <a href="https://spec.shieldedcsv.com/#accounts-and-coins" target="_blank">Accounts and coins</a></p>
+			<p>These projections illustrate how batching affects Bitcoin block space. Actual throughput also depends on proof generation, delivery and sequencing. The merchant example counts incoming payments and leaves out the senders’ own sigils.</p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>Use case</th>
+			<th>Published example and batching assumption</th>
+			<th style="text-align: right;">Payments per sigil</th>
+			<th style="text-align: right;">Projected payments/s at 55–60 sigils/s</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>Many wallets pay BlockRun for AI services</td>
+			<td>Over 30 days in October and November 2026, x402scan counted 84,765 payments from 439 wallets to BlockRun’s Base address. That averages about 2,826 payments a day. For the projection, assume every sigil comes from a Shielded CSV merchant receiving payments at that rate and publishing one sigil per day. <a href="https://blockrun.ai/live" target="_blank">BlockRun’s live dashboard</a> · <a href="https://www.x402scan.com/api/trpc/public.stats.overall?input=%7B%22json%22%3A%7B%22chain%22%3A%22base%22%2C%22timeframe%22%3A30%2C%22recipients%22%3A%7B%22include%22%3A%5B%220xe9030014f5dae217d0a152f02a043567b16c1abf%22%5D%7D%7D%7D" target="_blank">30-day totals on x402scan</a></td>
+			<td style="text-align: right;">≈2,826 received</td>
+			<td style="text-align: right;">≈156,000–168,000 received</td>
+			</tr>
+			<tr>
+			<td>A shopping agent pays for camera research</td>
+			<td>An agent consulting 5,000 sites to choose a camera could request all 5,000 prices in parallel, and pay each site once with a single sigil. Each site would verify its own payment before serving its page. Sites discovered along the way would need later batches. <a href="https://techcrunch.com/2026/03/19/online-bot-traffic-will-exceed-human-traffic-by-2027-cloudflare-ceo-says/" target="_blank">Prince’s SXSW example</a> · <a href="https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/" target="_blank">Cloudflare’s pay-per-crawl flow</a> · <a href="https://www.meshpay.com/blog/agent-traffic-micropayments-payment-volume" target="_blank">Mesh on micropayments</a></td>
+			<td style="text-align: right;">5,000 sent if batched together</td>
+			<td style="text-align: right;">≈275,000–298,000 sent</td>
+			</tr>
+			<tr>
+			<td>A business sends PayPal payouts</td>
+			<td>PayPal accepts up to 15,000 payments in one API call. We model one full batch per sigil. <a href="https://developer.paypal.com/api/payments.payouts-batch/v1/payouts-post" target="_blank">PayPal Payouts API specification</a></td>
+			<td style="text-align: right;">15,000 sent</td>
+			<td style="text-align: right;">≈826,000–893,000 sent</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<h2 id="can-a-phone-prove-the-payment">Can a phone prove the payment?<span></span></h2>
+			<p><a href="https://ideal.group/morps.html">MORPS</a>, the Minimal Overhead Recursive Proof System, lets a wallet extend a proof each time its account changes. The next recipient can verify one proof covering the coin’s history. Its hash-based proof system is designed for post-quantum security. Wallets still use Schnorr signatures to publish sigils. <a href="https://spec.shieldedcsv.com/#accounts-and-coins" target="_blank">Account and coin proofs</a> · <a href="https://spec.shieldedcsv.com/#signature" target="_blank">Sigil signatures</a></p>
+			<p>The demo uses the experimental MORPS backend. The separate Mock backend uses stub proofs that cannot authenticate an account’s history. <a href="https://github.com/idealgroup/shielded_csv/blob/main/docs/status.md" target="_blank">Implementation status</a></p>
+			<h3 id="pixel-9a-benchmarks">Pixel 9a benchmarks</h3>
+			<p>On the Pixel 9a, MORPS proved a wallet turn by running Receive, Exclude, Send and Prepare. The time sums the four steps’ median proving times, the proof size is for Prepare, and the heap figure is the largest increase across the four cold proving steps.</p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>Benchmark and workload</th>
+			<th>Runtime</th>
+			<th style="text-align: right;">Proving time</th>
+			<th style="text-align: right;">Proof size (kB)</th>
+			<th style="text-align: right;">Peak heap increase (MB)</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>MORPS<sup class="fn"><a href="#fn-morps-android" id="fnref-morps-android">2</a></sup><br>Shielded CSV wallet turn</td>
+			<td>Native Pixel 9a ARM64, 1 thread</td>
+			<td style="text-align: right;">1.221 s</td>
+			<td style="text-align: right;">95.586 (P)</td>
+			<td style="text-align: right;">27.06</td>
+			</tr>
+			<tr>
+			<td>MORPS<sup class="fn"><a href="#fn-morps-wasm-android" id="fnref-morps-wasm-android">3</a></sup><br>Shielded CSV wallet turn</td>
+			<td>Safari iPhone 17 WASM, 1 thread</td>
+			<td style="text-align: right;">3.17 s</td>
+			<td style="text-align: right;">95.586 (P)</td>
+			<td style="text-align: right;">26.25</td>
+			</tr>
+			<tr>
+			<td>MORPS<sup class="fn"><a href="#fn-morps-wasm-android" id="fnref-morps-wasm-android">3</a></sup><br>Shielded CSV wallet turn</td>
+			<td>Chrome Pixel 9a WASM, 1 thread</td>
+			<td style="text-align: right;">12.735 s</td>
+			<td style="text-align: right;">95.586 (P)</td>
+			<td style="text-align: right;">26.25</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<h3 id="apple-m4-benchmarks">Apple M4 benchmarks</h3>
+			<p>We ran three provers natively on the same M4 (four performance cores, six efficiency cores, 24 GiB of memory). MORPS was fastest with eight threads in the S₂ sweep, which started after a 12-second window averaging 90% idle CPU. The leanVM and Plonky3 runs used ten workers and started with at least 80% idle CPU, with other processes using at most two cores on average during each run. MORPS and Plonky3 ran on battery power. The leanVM run used AC power.</p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>Benchmark and workload</th>
+			<th style="text-align: right;">Proving time</th>
+			<th style="text-align: right;">Proof size (kB)</th>
+			<th style="text-align: right;">Prover RAM (MB)</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>MORPS<sup class="fn"><a href="#fn-morps" id="fnref-morps">4</a></sup><br>S₂ merge of two copies of one child proof</td>
+			<td style="text-align: right;">75.5 ms</td>
+			<td style="text-align: right;">107.427</td>
+			<td style="text-align: right;">21.52, peak heap above baseline</td>
+			</tr>
+			<tr>
+			<td>leanVM<sup class="fn"><a href="#fn-leanvm" id="fnref-leanvm">5</a></sup><br>Merge two proofs covering 1,400 leanXMSS signatures each</td>
+			<td style="text-align: right;">282 ms</td>
+			<td style="text-align: right;">≈277</td>
+			<td style="text-align: right;">964, merge process</td>
+			</tr>
+			<tr>
+			<td>Plonky3 recursion<sup class="fn"><a href="#fn-plonky3" id="fnref-plonky3">6</a></sup><br>Two-to-one STARK aggregation, zero knowledge disabled</td>
+			<td style="text-align: right;">130 ms per first-layer merge, 316 ms per later merge</td>
+			<td style="text-align: right;">237.81</td>
+			<td style="text-align: right;">765, whole tree</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<p>The M4 MORPS row reports the median time and peak heap increase for a single merge. leanVM and Plonky3 report median peak resident memory. MB and kB are decimal.</p>
+			<p>Zcash researchers have also proposed Kishu, which uses lattice commitments for recursion. Its published merge estimates come from a cost model, and the prover is still at the design stage. <a href="https://zcash.github.io/pqzcash/proof-systems/kishu.html" target="_blank">Kishu design and performance model</a></p>
+			<h3 id="security-assumptions">Security assumptions</h3>
+			<p>The post-quantum column describes the proof construction. Bit counts are classical unless labelled quantum. For Plonky3, the figures cover the commit and query rounds of FRI, which tests whether committed values are close to a low-degree polynomial. An end-to-end bound would also have to cover polynomial openings, circuit checks, the Fiat–Shamir transform and recursive composition.<sup class="fn"><a href="#fn-fri" id="fnref-fri">7</a></sup></p>
+			<div class="table-wrap"><table>
+			<thead>
+			<tr>
+			<th>System</th>
+			<th>Post-quantum secure</th>
+			<th>Target or conjectured estimate (bits)</th>
+			<th>Proven bound and scope (bits)</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+			<td>MORPS<sup class="fn"><a href="#fn-morps" id="fnref-morps">4</a></sup></td>
+			<td>Yes, by design</td>
+			<td>120 per opening round</td>
+			<td>120 for the reference opening parameters</td>
+			</tr>
+			<tr>
+			<td>leanVM<sup class="fn"><a href="#fn-leanvm" id="fnref-leanvm">5</a></sup></td>
+			<td>Yes, by design</td>
+			<td>Soundness targets of 125 bits against classical attackers and 62 against quantum attackers</td>
+			<td>Proven proximity bound. The formal soundness analysis covers classical attackers.</td>
+			</tr>
+			<tr>
+			<td>Plonky3 recursion<sup class="fn"><a href="#fn-plonky3" id="fnref-plonky3">6</a></sup></td>
+			<td>With suitable FRI parameters</td>
+			<td>≈103 for FRI (124 benchmark target)</td>
+			<td>≈69 for FRI rounds</td>
+			</tr>
+			</tbody>
+			</table></div>
+			<p>MORPS also has a Lean 4 model of its verifier. For the parts modelled, Lean proves that executing the verifier directly and running its encoded instructions give the same decision. The project checks that Lean and Rust generate identical verifier artifacts, byte for byte.</p>
+			<h2 id="what-comes-after-the-demo">What comes after the demo?<span></span></h2>
+			<ul>
+			<li><strong>Security.</strong> Commission independent audits, formalise the payment rules in Lean and replace Schnorr publication signatures with a post-quantum scheme.</li>
+			<li><strong>Privacy.</strong> Let wallets send payments directly to each other and use privacy-preserving mailboxes when recipients are offline. Change receipts so recipients who compare them can’t tell they were paid together.</li>
+			<li><strong>Fees and withdrawals.</strong> Give publishers a fee coin when their sigils land on Bitcoin, and fund withdrawals from BTC deposits held by a multisig bridge. The roadmap also covers wallet recovery after Bitcoin reorganisations. <a href="https://spec.shieldedcsv.com/#future-work" target="_blank">Protocol roadmap</a></li>
+			</ul>
+			<h2 id="tip-someone-on-x">Tip someone on X<span></span></h2>
+			<p>Open <strong>Send → Tip on X</strong> and enter the contributor’s <code>@handle</code>. Check the recipient, choose an amount and slide to send. If they’ve linked their X account to their wallet, the tip goes straight there. Otherwise the tip service holds it for them. You can select <strong>Take back</strong> in Activity while the tip is waiting.</p>
+			<p>To collect a tip, open <a href="https://wallet.shieldedcsv.com/#claim" target="_blank">Claim tips</a>, choose <strong>Sign in with X</strong> and then <strong>Link to this wallet</strong>. You need the X account that received the tip.</p>
+			<blockquote>
+			<p><strong>Who sees what when you tip an X handle?</strong></p>
+			<ul>
+			<li><strong>The recipient</strong> sees the amount. You can tip without signing in to X, and the tip carries no sender handle. A recipient who has connected their X account supplies fresh addresses in advance, one per new tipper. If those addresses run out, new tippers can retry after the wallet supplies more.</li>
+			<li><strong>X</strong> sees the recipient sign in to claim. If the tip service looks up a profile, X sees the service’s IP address. The lookup keeps your IP address and the amount private from X.</li>
+			<li><strong>The tip service</strong> sees which handle you look up, when and from which IP address. It also sees the amount of any tip it holds pending a claim.</li>
+			<li><strong>The courier</strong> delivers an encrypted message. The amount and payment proof are hidden from it. It sees the destination mailbox, message size, timing and the IP addresses used to send and collect messages. Those details can link mailboxes to the same wallet.</li>
+			<li><strong>Bitcoin observers</strong> see the commitment and when it lands. The handles and the tip amount stay off-chain.</li>
+			</ul>
+			<p>The tip doesn’t include your remaining balance. Your spending keys stay on your device. One operator runs the demo services and could combine timing, mailbox and network data to link activity. <a href="https://github.com/idealgroup/shielded_csv/blob/main/docs/wallet.md#names-and-tips" target="_blank">How tip privacy works</a></p>
+			</blockquote>
+			<h2 id="withdrawals">Withdrawals<span></span></h2>
+			<p>The campaign ends when daily claims stop. <strong>Withdrawals won’t open automatically.</strong> If a payout service is enabled, check <strong>Activity → Withdraw</strong> for available routes, fees and limits. Any BTC paid out would come from a separately funded pool, while funds last.</p>
+			<p><strong>On-chain payouts are public.</strong> Anyone can see the Bitcoin address and the amount it receives. If you choose an on-chain withdrawal, use a fresh mainnet address. If Lightning payouts are enabled, follow the wallet’s instructions for an invoice or Lightning address. <a href="https://spec.shieldedcsv.com/#withdrawal-flow" target="_blank">Withdrawal flow</a> · <a href="https://wallet.shieldedcsv.com/" target="_blank">Open the wallet</a></p>
+			<h2 id="footnotes">Footnotes<span></span></h2>
+			<ol class="footnotes">
+			<li id="fn-sigil-size">A standalone signed sigil is 152 bytes. Half-aggregation leaves 112 bytes per entry in the batch, including the 16-byte MAC tag. Each group adds eight bytes for the anchor’s ledger leaf count and one byte for the number of entries. That gives 121 bytes for a sigil in its own group, or 112 + 9/255 ≈ 112.04 bytes each in a full group sharing a count. The projections divide Bitcoin’s theoretical witness budget of 6,667 bytes per second by these sizes and use the unrounded rates. They exclude the shared signature response, sequencer block headers and Bitcoin transaction overhead. <a href="https://spec.shieldedcsv.com/#sigil-bundle" target="_blank">Sigil encoding</a> · <a href="https://bips.dev/141/#block-size" target="_blank">Bitcoin block weight</a> <a href="#fnref-sigil-size" class="back">↩</a></li>
+			<li id="fn-morps-android"><strong>MORPS on Android.</strong> We enabled ARM AES and SHA-3 instructions and pinned native threads to the fastest cores first. One thread was fastest in the 1-, 2-, 4- and 8-thread sweep. We built the native benchmark with Android compatibility changes to the allocator and the load reporter. <a href="#fnref-morps-android" class="back">↩</a></li>
+			<li id="fn-morps-wasm-android"><strong>MORPS in Chrome on Android.</strong> We ran the wallet turn in Chrome 159 on the Pixel 9a. One thread was fastest in the 1-, 2-, 4- and 8-thread sweep. At one thread, the proving worker reached 56.1 MB of WASM linear memory. <a href="https://github.com/Liam-Eagen/MORPS/blob/983858ee042d9d3819563b9bbc6cf8c9200de5e9/morps-bench/wasm/README.md#what-differs-from-the-command" target="_blank">Benchmark methodology</a> <a href="#fnref-morps-wasm-android" class="back">↩</a></li>
+			<li id="fn-morps"><strong>MORPS.</strong> All MORPS runs used commit <code>983858ee</code>. The harness reports the median of three timed runs after one cold run and records peak heap increase during the cold run. The polynomial commitment targets 120 bits per opening round using a proven Reed–Solomon proximity bound for the reference parameters. A bound for the full recursive proof remains open. <a href="https://github.com/Liam-Eagen/MORPS/blob/2d8930c4798200cd7897200f908da72b1727d1cf/README.md" target="_blank">Proof-system design</a> · <a href="https://github.com/Liam-Eagen/MORPS/blob/2d8930c4798200cd7897200f908da72b1727d1cf/docs/hash-function.md" target="_blank">Hash construction</a> · <a href="https://github.com/Liam-Eagen/MORPS/blob/2d8930c4798200cd7897200f908da72b1727d1cf/lean/README.md" target="_blank">Lean verifier model</a> · <a href="https://github.com/Liam-Eagen/MORPS/blob/983858ee042d9d3819563b9bbc6cf8c9200de5e9/docs/pcs-interface.md#9-soundness" target="_blank">Opening soundness and parameters</a> · <a href="https://github.com/Liam-Eagen/MORPS/blob/983858ee042d9d3819563b9bbc6cf8c9200de5e9/docs/accumulation-soundness.md#7-what-remains-unproven" target="_blank">Remaining proof obligations</a> <a href="#fnref-morps" class="back">↩</a></li>
+			<li id="fn-leanvm"><strong>leanVM.</strong> We reproduced the revision that first reported the benchmark. We set <code>LEANVM_NUM_THREADS=4</code> for four performance workers, including the calling thread. leanVM added six efficiency workers. All nine measured merges took 431,087 VM steps. A separate process built the two input proofs. The specification targets 125 bits of soundness in the classical random-oracle model and 62 in the quantum random-oracle model. Its proximity analysis uses a proven Johnson bound. The authors describe verification of the Rust implementation against the specification as ongoing. <a href="https://github.com/leanEthereum/leanVM/blob/cad2da9f5644ecbfae4e9dcf8be4f8f2e6b1367a/README.md#recursion" target="_blank">Original recursion benchmark</a> · <a href="https://github.com/leanEthereum/leanVM/blob/fdb317982286422300def1519931e090a5a3d32b/README.md#security" target="_blank">Security model</a> <a href="#fnref-leanvm" class="back">↩</a></li>
+			<li id="fn-plonky3"><strong>Plonky3 recursion.</strong> We timed five three-level aggregation trees. Each verified seven merges. RAM covers the whole process, and proof size is the median serialized root. The KoalaBear benchmark uses rate 1/4, folds of up to eight and 15 bits of query grinding. Its 124-bit target gives 54 queries because the runner rounds (124 − 15) / 2 down. We replayed the revision that reported the timings and found a largest trace of 32,768 rows at each of three aggregation levels. <a href="https://github.com/Plonky3/Plonky3-recursion/blob/83031489f725f0abe115ad65faf9faa72ae1d593/book/src/appendix/benchmark.md#parameterization" target="_blank">Benchmark settings and results</a> <a href="#fnref-plonky3" class="back">↩</a></li>
+			<li id="fn-fri"><strong>How we calculated the Plonky3 FRI bits.</strong> The estimator takes the weaker of the commit and query rounds under ideal transcript challenges. With 54 queries, rate 1/4 and 15 grinding bits, the proven Johnson bound is set by the query round at 15 − 54 log₂(1.0005 × √(1/4)) ≈ 68.96 bits (m = 1,000). Under the random-words conjecture, using a conservative 123 bits for the challenge field, the commit round gives about 103 bits and the query round about 121. <a href="https://eprint.iacr.org/2026/2056" target="_blank">Proximity bound</a> <a href="#fnref-fri" class="back">↩</a></li>
+			</ol>
+
+			<p><a href="./">← Back to {&thinsp;ideal&thinsp;}</a></p>
+		</article>
+	</main>
+	<footer>
+		<q>An ideal isn’t a destination—it’s a direction.</q>
+		<div>By the creators of&nbsp; <b><a href="https://bitvm.org" target="_blank">BitVM</a></b></div>
+	</footer>
+</body>
+</html>
